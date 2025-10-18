@@ -4,7 +4,7 @@ Practice working with Python lists - creating, modifying, filtering, and transfo
 """
 
 
-def create_number_list(start, end):
+def create_number_list(1, 5):
     """
     Create a list of numbers from start to end (inclusive).
 
@@ -19,9 +19,7 @@ def create_number_list(start, end):
         >>> create_number_list(1, 5)
         [1, 2, 3, 4, 5]
     """
-    # TODO: Implement this function
-    # Hint: Use range() and convert to list
-    pass
+    return list(range(start, end + 1))  
 
 
 def filter_even_numbers(numbers):
@@ -38,9 +36,7 @@ def filter_even_numbers(numbers):
         >>> filter_even_numbers([1, 2, 3, 4, 5, 6])
         [2, 4, 6]
     """
-    # TODO: Implement this function
-    # You can use a loop or list comprehension
-    pass
+    return [num for num in numbers if num % 2 == 0]
 
 
 def square_numbers(numbers):
@@ -57,9 +53,7 @@ def square_numbers(numbers):
         >>> square_numbers([1, 2, 3, 4])
         [1, 4, 9, 16]
     """
-    # TODO: Implement this function
-    # Hint: Try a list comprehension!
-    pass
+    return [num ** 2 for num in numbers]
 
 
 def find_max_min(numbers):
@@ -76,9 +70,9 @@ def find_max_min(numbers):
         >>> find_max_min([3, 1, 4, 1, 5, 9, 2, 6])
         (9, 1)
     """
-    # TODO: Implement this function
-    # You can use max() and min() built-in functions
-    pass
+    max_value = max(numbers)
+    min_value = min(numbers)
+    return (max_value, min_value)
 
 
 def remove_duplicates(items):
@@ -95,10 +89,11 @@ def remove_duplicates(items):
         >>> remove_duplicates([1, 2, 2, 3, 4, 3, 5])
         [1, 2, 3, 4, 5]
     """
-    # TODO: Implement this function
-    # Hint: You can use a loop and check if item is already in result list
-    # Or convert to set and back to list (but this doesn't preserve order)
-    pass
+    result = []
+    for item in items:
+        if item not in result:
+            result.append(item)
+    return result
 
 
 def merge_lists(list1, list2):
