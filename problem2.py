@@ -214,10 +214,13 @@ def nested_dict_access(data, keys):
         >>> nested_dict_access(data, ['a', 'x'])
         None
     """
-    # TODO: Implement this function
-    # Start with data, then traverse using each key
-    # Return None if any key is missing
-    pass
+    current = data
+    for key in keys:
+        if isinstance(current, dict) and key in current:
+            current = current[key]  # go one level deeper
+        else:
+            return None  # key doesn't exist
+    return current
 
 
 # Test cases
