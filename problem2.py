@@ -86,6 +86,8 @@ def count_word_frequency(text):
         >>> count_word_frequency("hello world hello")
         {'hello': 2, 'world': 1}
     """
+    import string
+
     text = text.lower()
     for char in string.punctuation:
         text = text.replace(char, "")
@@ -195,13 +197,13 @@ def calculate_grades_average(students):
     return averages
 
 
-def nested_dict_access(data, keys):
+def nested_dict_access(nested, keys):
     """
     Access a nested dictionary using a list of keys.
     Return None if any key doesn't exist.
 
     Args:
-        data (dict): Nested dictionary
+        nested (dict): Nested dictionary
         keys (list): List of keys to traverse
 
     Returns:
@@ -214,7 +216,7 @@ def nested_dict_access(data, keys):
         >>> nested_dict_access(data, ['a', 'x'])
         None
     """
-    current = data
+    current = nested
     for key in keys:
         if isinstance(current, dict) and key in current:
             current = current[key]  # go one level deeper
