@@ -4,7 +4,7 @@ Practice working with Python lists - creating, modifying, filtering, and transfo
 """
 
 
-def create_number_list(1, 5):
+def create_number_list(start, end):
     """
     Create a list of numbers from start to end (inclusive).
 
@@ -114,9 +114,20 @@ def merge_lists(list1, list2):
         >>> merge_lists([1, 2], [10, 20, 30, 40])
         [1, 10, 2, 20, 30, 40]
     """
-    # TODO: Implement this function
-    # Hint: Use a loop with index, handle different lengths
-    pass
+     merged = []
+    min_len = min(len(list1), len(list2))
+    
+    for i in range(min_len):
+        merged.append(list1[i])
+        merged.append(list2[i])
+    
+    if len(list1) > min_len:
+        merged.extend(list1[min_len:])
+    if len(list2) > min_len:
+        merged.extend(list2[min_len:])
+    
+    return merged
+
 
 
 def list_statistics(numbers):
@@ -136,9 +147,18 @@ def list_statistics(numbers):
     if not numbers:
         return None
 
-    # TODO: Implement this function
-    # Calculate and return a dictionary with the statistics
-    pass
+    if not numbers:
+        return None
+    
+    stats = {
+        'sum': sum(numbers),
+        'average': sum(numbers) / len(numbers),
+        'count': len(numbers),
+        'max': max(numbers),
+        'min': min(numbers)
+    }
+    
+    return stats
 
 
 def chunk_list(items, chunk_size):
@@ -156,9 +176,10 @@ def chunk_list(items, chunk_size):
         >>> chunk_list([1, 2, 3, 4, 5, 6, 7], 3)
         [[1, 2, 3], [4, 5, 6], [7]]
     """
-    # TODO: Implement this function
-    # Hint: Use list slicing in a loop
-    pass
+    chunks = []
+    for i in range(0, len(items), chunk_size):
+        chunks.append(items[i:i + chunk_size])
+    return chunks
 
 
 # Test cases
