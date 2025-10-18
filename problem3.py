@@ -72,7 +72,7 @@ def find_contact_by_name(contacts, name):
     for contact in contacts:
         if contact["name"].lower() == name.lower():
             return contact
-    return None   
+    return None 
 
 
 def search_contacts(contacts, search_term):
@@ -95,7 +95,7 @@ def search_contacts(contacts, search_term):
         [{'name': 'Alice Smith', 'phone': '555-0001', 'email': ''}]
     """
     matches = []
-    term = search_term.lower()  
+    term = search_term.lower()
 
     for contact in contacts:
         if term in contact["name"].lower() or term in contact["phone"].lower():
@@ -132,12 +132,12 @@ def delete_contact(contacts, name):
     return False
 
 
-def count_contacts_with_email(contacts):
+def count_contacts_with_email(contact_list):
     """
     Count how many contacts have an email address.
 
     Args:
-        contacts (list): List of contact dictionaries
+        contact_list (list): List of contact dictionaries
 
     Returns:
         int: Number of contacts with non-empty email
@@ -150,19 +150,19 @@ def count_contacts_with_email(contacts):
         >>> count_contacts_with_email(contacts)
         1
     """
-    count = 0
-    for contact in contacts:
+    email_count = 0
+    for contact in contact_list:
         if contact["email"]:
-            count += 1
-    return count
+            email_count += 1
+    return email_count
 
 
-def get_all_phone_numbers(contacts):
+def get_all_phone_numbers(contact_list):
     """
     Extract all phone numbers from contacts.
 
     Args:
-        contacts (list): List of contact dictionaries
+        contact_list (list): List of contact dictionaries
 
     Returns:
         list: List of phone numbers
@@ -176,17 +176,17 @@ def get_all_phone_numbers(contacts):
         ['555-0001', '555-0002']
     """
     phone_numbers = []
-    for contact in contacts:
+    for contact in contact_list:
         phone_numbers.append(contact["phone"])
     return phone_numbers
 
 
-def sort_contacts_by_name(contacts):
+def sort_contacts_by_name(contact_list):
     """
     Return a new list of contacts sorted alphabetically by name.
 
     Args:
-        contacts (list): List of contact dictionaries
+        contact_list (list): List of contact dictionaries
 
     Returns:
         list: New list sorted by name
@@ -200,21 +200,21 @@ def sort_contacts_by_name(contacts):
         >>> [c['name'] for c in sorted_contacts]
         ['Alice', 'Charlie']
     """
-    return sorted(contacts, key=lambda c: c["name"].lower())
+    return sorted(contact_list, key=lambda c: c["name"].lower())
 
 
-def contact_exists(contacts, name):
+def contact_exists(contact_list, name):
     """
     Check if a contact with the given name exists.
 
     Args:
-        contacts (list): List of contact dictionaries
+        contact_list (list): List of contact dictionaries
         name (str): Name to check
 
     Returns:
         bool: True if contact exists, False otherwise
     """
-    return find_contact_by_name(contacts, name) is not None
+    return find_contact_by_name(contact_list, name) is not None
 
 
 # Test cases
@@ -227,9 +227,9 @@ if __name__ == "__main__":
 
     # Test 1: create_contact
     print("Test 1: create_contact")
-    contact = create_contact("Alice", "555-0001", "alice@email.com")
-    print(f"Created: {contact}")
-    assert contact == {'name': 'Alice', 'phone': '555-0001', 'email': 'alice@email.com'}
+    alice_contact = create_contact("Alice", "555-0001", "alice@email.com")
+    print(f"Created: {alice_contact}")
+    assert alice_contact == {'name': 'Alice', 'phone': '555-0001', 'email': 'alice@email.com'}
     print("✓ Passed\n")
 
     # Test 2: add_contact
