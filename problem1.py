@@ -89,11 +89,11 @@ def remove_duplicates(items):
         >>> remove_duplicates([1, 2, 2, 3, 4, 3, 5])
         [1, 2, 3, 4, 5]
     """
-    result = []
+    unique = []
     for item in items:
-        if item not in result:
-            result.append(item)
-    return result
+        if item not in unique:
+            unique.append(item)
+    return unique
 
 
 def merge_lists(list1, list2):
